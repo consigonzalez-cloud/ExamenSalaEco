@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_LEFT" spacing="15"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.salaeco.controller.ReservasController"
+      stylesheets="@tema-eco.css">
+
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20"/>
+    </padding>
+
+    <VBox styleClass="encabezado" spacing="5">
+        <Label text="SALA ECO" styleClass="titulo"/>
+        <Label text="ESTUDIO DE GRABACIÓN Y ENSAYO"
+               styleClass="subtitulo"/>
+    </VBox>
+
+    <Separator/>
+
+    <Label text="Reservas del estudio"
+           styleClass="seccion"/>
+    <Label text="Ensayos / Grabaciones / Mezclas"/>
+
+    <TextField fx:id="txtBuscar"
+               promptText="Buscar por ID o banda"/>
+
+    <TableView fx:id="tablaReservas" VBox.vgrow="ALWAYS">
+
+        <placeholder>
+            <Label text="No hay reservas registradas"/>
+        </placeholder>
+
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="130"/>
+            <TableColumn fx:id="colTipo" text="Servicio" prefWidth="150"/>
+            <TableColumn fx:id="colBanda" text="Banda" prefWidth="230"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="150"/>
+            <TableColumn fx:id="colCosto" text="Costo" prefWidth="150"/>
+        </columns>
+
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Nueva reserva"
+                onAction="#registrar"
+                styleClass="boton-principal"/>
+
+        <Button text="Editar" onAction="#editar"/>
+
+        <Button text="Eliminar" onAction="#eliminar"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Sala Eco - Gestión interna de reservas"
+           styleClass="pie"/>
+
+</VBox>

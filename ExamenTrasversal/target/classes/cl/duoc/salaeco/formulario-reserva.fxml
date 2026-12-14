@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.salaeco.controller.FormularioController"
+      stylesheets="@tema-eco.css">
+
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20"/>
+    </padding>
+
+    <Label fx:id="lblTitulo"
+           text="Nueva reserva"
+           styleClass="titulo"/>
+
+    <Separator/>
+
+    <Label text="Tipo de reserva"/>
+    <ComboBox fx:id="cmbTipo" prefWidth="400"/>
+
+    <Label text="Banda"/>
+
+    <HBox spacing="10">
+        <ComboBox fx:id="cmbBanda" prefWidth="270"/>
+        <Button text="Nueva banda" onAction="#registrarBanda"/>
+    </HBox>
+
+    <Label text="Fecha"/>
+    <DatePicker fx:id="dpFecha" prefWidth="400"/>
+
+    <Label text="Hora de inicio"/>
+    <ComboBox fx:id="cmbHora" prefWidth="400"/>
+
+    <Label text="Sala"/>
+    <ComboBox fx:id="cmbSala" prefWidth="400"/>
+
+    <Label text="Estado"/>
+    <ComboBox fx:id="cmbEstado" prefWidth="400"/>
+
+    <Separator/>
+
+    <Label text="Detalles del servicio"/>
+
+    <HBox spacing="15">
+        <VBox spacing="5">
+            <Label text="Horas"/>
+            <TextField fx:id="txtHoras" prefWidth="180"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Canales"/>
+            <TextField fx:id="txtCanales" prefWidth="180"/>
+        </VBox>
+    </HBox>
+
+    <Label text="Cantidad de canciones"/>
+    <TextField fx:id="txtCanciones"/>
+
+    <CheckBox fx:id="chkBackline"
+              text="Incluye backline"/>
+
+    <CheckBox fx:id="chkMasterizacion"
+              text="Incluye masterización"/>
+
+    <Separator/>
+
+    <HBox spacing="10">
+        <Button text="Guardar"
+                styleClass="boton-principal"
+                onAction="#guardar"/>
+
+        <Button text="Cancelar"
+                onAction="#cancelar"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS salaeco CHARACTER SET utf8mb4;
+USE salaeco;
+CREATE TABLE IF NOT EXISTS banda (id_banda INT AUTO_INCREMENT PRIMARY KEY, nombre_artistico VARCHAR(120) NOT NULL, nombre_contacto VARCHAR(120) NOT NULL, telefono CHAR(9) NOT NULL);
+CREATE TABLE IF NOT EXISTS estado (id_estado INT PRIMARY KEY, descripcion VARCHAR(30) NOT NULL);
+INSERT IGNORE INTO estado VALUES (1,'Solicitada'),(2,'Confirmada'),(3,'Realizada'),(4,'Facturada');
+CREATE TABLE IF NOT EXISTS tipo (id_tipo CHAR(1) PRIMARY KEY, descripcion VARCHAR(30) NOT NULL);
+INSERT IGNORE INTO tipo VALUES ('E','Ensayo'),('G','Grabacion'),('M','Mezcla');
+CREATE TABLE IF NOT EXISTS reserva (id CHAR(8) PRIMARY KEY, id_tipo CHAR(1) NOT NULL, fecha DATE NOT NULL, hora_inicio INT NOT NULL, sala CHAR(1) NOT NULL, id_estado INT NOT NULL, id_banda INT NOT NULL, FOREIGN KEY(id_tipo) REFERENCES tipo(id_tipo), FOREIGN KEY(id_estado) REFERENCES estado(id_estado), FOREIGN KEY(id_banda) REFERENCES banda(id_banda));
+CREATE TABLE IF NOT EXISTS ensayo (id CHAR(8) PRIMARY KEY, horas INT NOT NULL, backlinecompleto BOOLEAN NOT NULL, FOREIGN KEY(id) REFERENCES reserva(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS grabacion (id CHAR(8) PRIMARY KEY, horas INT NOT NULL, canales INT NOT NULL, FOREIGN KEY(id) REFERENCES reserva(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS masterizacion (id CHAR(8) PRIMARY KEY, canciones INT NOT NULL, masterizacion BOOLEAN NOT NULL, FOREIGN KEY(id) REFERENCES reserva(id) ON DELETE CASCADE);
